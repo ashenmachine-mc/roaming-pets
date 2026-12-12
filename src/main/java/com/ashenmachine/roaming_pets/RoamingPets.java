@@ -1,9 +1,9 @@
 package com.ashenmachine.roaming_pets;
 
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.server.level.ServerPlayer;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.network.chat.Component;
@@ -24,9 +24,9 @@ public class RoamingPets implements ModInitializer {
 	public void onInitialize() {
 		CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, environment) ->
 				dispatcher.register(Commands.literal("roaming")
-						.then(Commands.argument("radius", IntegerArgumentType.integer(0, 1000))
+						.then(Commands.argument("radius", IntegerArgument.integer(0, 1000))
 								.executes(ctx -> {
-									int radius = IntegerArgumentType.getInteger(ctx, "radius");
+									int radius = IntegerArgument.getInteger(ctx, "radius");
 									ServerPlayer player = ctx.getSource().getPlayerOrException();
 									RoamingConfig.setRadius(player.getUUID(), radius);
 									ctx.getSource().sendSuccess(() -> Component.translatable(
